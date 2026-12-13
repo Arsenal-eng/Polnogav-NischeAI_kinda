@@ -1,0 +1,3 @@
+# Core inference dependencies for the Colab prototype
+transformers>=4.52.4
+accelerate>=1.6.0
