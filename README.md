@@ -4,14 +4,14 @@
 
 ## Текущая стадия
 
-**Фаза 01: веб-интерфейс.** Сейчас сайт работает как frontend-демо: можно открыть интерфейс, начать новый диалог и отправлять тестовые сообщения. Ответы пока не генерируются языковой моделью.
+**Фаза 01: веб-интерфейс + первый запуск модели.** Сайт GitHub Pages пока остаётся frontend-демо. Отдельный ноутбук Kaggle проверяет загрузку Qwen3-0.6B и многоходовый диалог.
 
 ## Стек
 
 - HTML — структура интерфейса
 - CSS — оформление и адаптивная вёрстка
 - JavaScript — поведение интерфейса
-- Python — будущий движок, интеграция модели и эксперименты
+- Python — запуск модели и будущий API
 
 ## Публикация через GitHub Pages
 
@@ -19,23 +19,22 @@
 2. Перейди в Pages.
 3. В разделе Build and deployment выбери **Deploy from a branch**.
 4. Выбери ветку `main` и папку `/(root)`, затем Save.
-5. Через минуту сайт будет доступен по адресу GitHub Pages.
 
 ## План разработки
 
-1. [x] Первый интерфейс.
-2. [ ] Подключить Python API.
-3. [ ] Выбрать компактную открытую языковую модель с подходящей лицензией.
-4. [ ] Реализовать обмен сообщениями между сайтом и моделью.
-5. [ ] Добавить отдельную систему памяти и тестовый стенд.
+1. [x] Первый веб-интерфейс.
+2. [x] Подготовлен отдельный Kaggle-ноутбук для теста модели.
+3. [ ] Успешно запустить Qwen3-0.6B и проверить диалог.
+4. [ ] Создать Python API для модели.
+5. [ ] Подключить API к сайту.
+6. [ ] Добавить отдельную систему памяти и тестовый стенд.
 
-**Важно:** интерфейс и языковая модель — разные части проекта. Наличие сайта ещё не означает, что ИИ уже подключён.
+**Важно:** интерфейс, тестовый ноутбук и постоянно работающий сервер — разные части проекта. Kaggle используется на первом этапе для проверки модели; сам по себе ноутбук не превращает GitHub Pages в работающий ИИ-чат и не гарантирует круглосуточную работу.
 
+## Первый запуск на Kaggle
 
-## First Python experiment
+Открой [EIGEN_Kaggle.ipynb на GitHub](https://github.com/Arsenal-eng/Polnogav-NischeAI_kinda/blob/main/notebooks/EIGEN_Kaggle.ipynb) и скачай файл через кнопку **Download raw file**. Затем на Kaggle создай новый Notebook и импортируй скачанный `.ipynb` через меню **File → Import Notebook** (название пункта может немного отличаться в мобильной версии).
 
-Open the [EIGEN_01 Colab notebook](https://colab.research.google.com/github/Arsenal-eng/Polnogav-NischeAI_kinda/blob/main/notebooks/EIGEN_01.ipynb) to load **Qwen3-0.6B** and test a multi-turn chat.
+В настройках Kaggle Notebook включи **Internet**. Если доступен бесплатный GPU, выбери его в поле **Accelerator**. Доступность ускорителя и квоты зависят от аккаунта и текущей нагрузки.
 
-The notebook is designed for Google Colab. Select a GPU runtime if one is available. The model is distributed under the Apache 2.0 license and supports multilingual chat. This is inference with an existing model, not training EIGEN's own weights.
-
-Model card: https://huggingface.co/Qwen/Qwen3-0.6B
+Модель: [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B). Это запуск готовых весов, не обучение собственной модели с нуля.
