@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="EIGEN — экспериментальная языковая система.">
+  <title>EIGEN — экспериментальная система</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d18;--panel:#101727;--panel2:#141e30;--line:#253149;--muted:#91a0b8;--text:#edf3ff;--accent:#9b8cff;--accent2:#5de0c0}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#29234d 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    button,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;max-width:1600px;margin:auto}
+    aside{border-right:1px solid var(--line);padding:26px 18px;background:#0b1120cc;display:flex;flex-direction:column;gap:28px}
+    .brand{display:flex;align-items:center;gap:12px;padding:0 8px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#a796ff,#5de0c0);display:grid;place-items:center;color:#0b1020;font-weight:900;font-size:19px;box-shadow:0 8px 28px #8273ff38}
+    .brand strong{letter-spacing:.18em;font-size:17px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em}
+    .new-chat{width:100%;border:1px solid #6259a7;background:#8f81f21b;color:#e9e5ff;border-radius:11px;padding:11px 14px;text-align:left;font-weight:650}.new-chat:hover{background:#8f81f238}
+    .nav-label{color:#71809a;font-size:10px;font-weight:800;letter-spacing:.16em;padding:0 10px}.nav-item{padding:10px;border-radius:9px;color:#c4cee0;font-size:13px}.nav-item.active{background:#1b2740;color:white}.nav-item span{margin-right:9px;color:var(--accent)}
+    .side-bottom{margin-top:auto;border:1px solid var(--line);background:#111a2a;border-radius:12px;padding:13px}.side-bottom small{color:var(--muted)}.side-bottom strong{display:block;margin:4px 0}
+    main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#0c1220a8;backdrop-filter:blur(12px)}.crumb{color:var(--muted);font-size:13px}.crumb b{color:var(--text);font-weight:600}.status{display:flex;align-items:center;gap:8px;color:#b8c5d8;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#e5b65d;box-shadow:0 0 12px #e5b65d88}
+    .content{width:min(920px,100%);margin:0 auto;padding:54px 30px 28px;display:flex;flex-direction:column;flex:1}.eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.045em;margin:13px 0 14px}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{color:var(--muted);max-width:610px;margin:0;font-size:15px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 28px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#141e30,#0f1726);padding:17px;border-radius:13px;min-height:112px}.card .ico{font-size:18px}.card b{display:block;margin:9px 0 3px;font-size:13px}.card small{color:var(--muted);font-size:11px}
+    .chat{border:1px solid var(--line);border-radius:16px;background:#0e1625;display:flex;flex-direction:column;min-height:270px;flex:1;overflow:hidden}.chat-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cbd6e8}.chat-head small{color:var(--muted)}.messages{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1}.message{max-width:85%;padding:12px 15px;border-radius:12px;font-size:13px}.message.system{background:#172338;border:1px solid #273650;color:#d4deef}.message.user{align-self:flex-end;background:#6559a9;color:#fff}.message .tag{font-size:10px;color:var(--accent2);display:block;margin-bottom:4px;font-weight:800;letter-spacing:.1em}.composer{border-top:1px solid var(--line);padding:13px;display:flex;gap:10px;align-items:end}.composer textarea{resize:none;min-height:44px;max-height:140px;flex:1;background:#141e30;border:1px solid #2a3851;border-radius:10px;color:var(--text);padding:11px 13px;outline:none}.composer textarea:focus{border-color:#887af0}.send{border:0;border-radius:10px;background:var(--accent);color:#101020;font-weight:800;padding:12px 17px}.send:hover{filter:brightness(1.12)}.hint{text-align:center;color:#71809a;font-size:10px;margin:10px 0 0}
+    footer{padding:16px 30px 22px;text-align:center;color:#65728a;font-size:10px}
+    @media(max-width:760px){.app{grid-template-columns:1fr}aside{display:none}.topbar{height:60px;padding:0 18px}.content{padding:38px 16px 20px}.cards{grid-template-columns:1fr;gap:8px;margin:24px 0 20px}.card{min-height:0;padding:13px}.card .ico{float:left;margin-right:10px}.card b{display:inline-block;margin:0 6px 2px 0}.card small{display:block}.hero p{font-size:14px}.message{max-width:95%}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">E</div><div><strong>EIGEN</strong><small>EXPERIMENTAL INTELLIGENCE</small></div></div>
+    <button class="new-chat" id="newChat">＋ &nbsp; Новый диалог</button>
+    <div><div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div><div class="nav-item active"><span>◈</span>Лаборатория</div><div class="nav-item"><span>⌘</span>Эксперименты</div><div class="nav-item"><span>▤</span>Память системы</div></div>
+    <div><div class="nav-label">ПРОЕКТ</div><div class="nav-item"><span>◉</span>Модель: не подключена</div><div class="nav-item"><span>⚙</span>Настройки</div></div>
+    <div class="side-bottom"><small>СОСТОЯНИЕ ПРОЕКТА</small><strong>Фаза 01 · Интерфейс</strong><small>Следующий этап: Python engine</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="crumb">EIGEN <span style="color:#53617a">/</span> <b>Лаборатория</b></div><div class="status"><span class="dot"></span> DEMO · модель не подключена</div></header>
+    <section class="content">
+      <div class="hero"><div class="eyebrow">Личная исследовательская среда</div><h1>Не просто чат.<br><em>Своя система.</em></h1><p>EIGEN — экспериментальный проект по созданию собственной интеллектуальной системы на базе открытых моделей, собственной памяти и независимых инструментов.</p></div>
+      <div class="cards">
+        <div class="card"><span class="ico">⌁</span><b>Открытая архитектура</b><small>Основа для собственных экспериментов</small></div>
+        <div class="card"><span class="ico">▦</span><b>Система памяти</b><small>Контекст и знания отдельно от весов модели</small></div>
+        <div class="card"><span class="ico">⟡</span><b>Лаборатория</b><small>Тестирование, сравнение и развитие</small></div>
+      </div>
+      <section class="chat">
+        <div class="chat-head"><span>◈ &nbsp; Диалог с EIGEN</span><small>Локальный интерфейс · демо-режим</small></div>
+        <div class="messages" id="messages"><div class="message system"><span class="tag">EIGEN · SYSTEM</span>Интерфейс запущен. Я пока не подключён к языковой модели, но уже готов принять первый запрос. Следующий этап разработки — Python-движок.</div></div>
+        <form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="Напиши сообщение..." aria-label="Сообщение"></textarea><button class="send" type="submit">Отправить ↑</button></form>
+      </section>
+      <p class="hint">EIGEN — независимый экспериментальный проект. Сейчас сообщения работают только внутри демонстрационного интерфейса.</p>
+    </section>
+    <footer>BUILT FOR CURIOSITY · EIGEN PROJECT</footer>
+  </main>
+</div>
+<script>
+  const form=document.getElementById('chatForm'), input=document.getElementById('prompt'), messages=document.getElementById('messages');
+  function addMessage(text,kind){const el=document.createElement('div');el.className='message '+kind;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+  form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;addMessage(value,'user');input.value='';setTimeout(()=>addMessage('Запрос принят интерфейсом. Ответ модели появится после подключения Python-движка. Сейчас это демонстрационный режим, а не настоящий ИИ.','system'),250)});
+  document.getElementById('newChat').addEventListener('click',()=>{messages.innerHTML='';const el=document.createElement('div');el.className='message system';el.textContent='Новый диалог создан. Python-движок пока не подключён.';messages.appendChild(el);input.value=''});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+</script>
+</body>
+</html>
