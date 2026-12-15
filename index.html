@@ -63,9 +63,11 @@
     const value=urlInput.value.trim().replace(/\/$/,'');
     if(!/^https:\/\/[a-zA-Z0-9.-]+\.gradio\.live$/.test(value)){setStatus('Вставь ссылку https://….gradio.live');return;}
     liveUrl=value;localStorage.setItem('eigen_gradio_url',liveUrl);
-    frame.src=liveUrl+'?__theme=dark';frame.hidden=false;messages.hidden=true;form.hidden=true;
+    frame.hidden=true;frame.removeAttribute('src');messages.hidden=false;form.hidden=false;
     openLink.href=liveUrl;openLink.hidden=false;
-    modelLabel.textContent='Временная Kaggle-сессия';setStatus('Чат EIGEN подключён',true);
+    openLink.textContent='Открыть настоящий чат EIGEN ↗';
+    modelLabel.textContent='Временная Kaggle-сессия';
+    setStatus('Ссылка сохранена · открой чат отдельно',true);
   }
   document.getElementById('saveApi').addEventListener('click',connect);
   if(liveUrl){urlInput.value=liveUrl;connect();}
