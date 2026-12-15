@@ -4,10 +4,10 @@ This service loads the configured Hugging Face causal language model once at
 startup. It is intentionally a local prototype: no authentication, persistence,
 or public deployment configuration is included.
 """
+import logging
 import os
 from contextlib import asynccontextmanager
 from threading import Lock
-from typing import Optional
 
 import torch
 from fastapi import FastAPI, HTTPException
@@ -21,6 +21,8 @@ SYSTEM_PROMPT = os.getenv(
     "Отвечай ясно и честно. Если пользователь пишет по-русски, отвечай по-русски. "
     "Не выдумывай факты; если не знаешь, прямо скажи.",
 )
+
+logger = logging.getLogger("eigen.api")
 
 tokenizer = None
 model = None
@@ -112,4 +114,8 @@ def chat(request: ChatRequest):
         answer = tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
         return ChatResponse(answer=answer, model=MODEL_ID)
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Ошибка генерации: {exc}") from exc
+        logger.exception("Model generation failed")
+        raise HTTPException(
+            status_code=500,
+            detail="Внутренняя ошибка генерации. Подробности записаны в лог сервера.",
+        ) from exc
