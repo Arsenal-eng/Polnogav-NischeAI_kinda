@@ -20,7 +20,7 @@
     .content{width:min(920px,100%);margin:0 auto;padding:54px 30px 28px;display:flex;flex-direction:column;flex:1}.eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.045em;margin:13px 0 14px}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{color:var(--muted);max-width:610px;margin:0;font-size:15px}
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 28px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#141e30,#0f1726);padding:17px;border-radius:13px;min-height:112px}.card .ico{font-size:18px}.card b{display:block;margin:9px 0 3px;font-size:13px}.card small{color:var(--muted);font-size:11px}
     .chat{border:1px solid var(--line);border-radius:16px;background:#0e1625;display:flex;flex-direction:column;min-height:270px;flex:1;overflow:hidden}.chat-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cbd6e8}.chat-head small{color:var(--muted)}.messages{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1}.message{max-width:85%;padding:12px 15px;border-radius:12px;font-size:13px}.message.system{background:#172338;border:1px solid #273650;color:#d4deef}.message.user{align-self:flex-end;background:#6559a9;color:#fff}.message .tag{font-size:10px;color:var(--accent2);display:block;margin-bottom:4px;font-weight:800;letter-spacing:.1em}.composer{border-top:1px solid var(--line);padding:13px;display:flex;gap:10px;align-items:end}.composer textarea{resize:none;min-height:44px;max-height:140px;flex:1;background:#141e30;border:1px solid #2a3851;border-radius:10px;color:var(--text);padding:11px 13px;outline:none}.composer textarea:focus{border-color:#887af0}.send{border:0;border-radius:10px;background:var(--accent);color:#101020;font-weight:800;padding:12px 17px}.send:hover{filter:brightness(1.12)}.hint{text-align:center;color:#71809a;font-size:10px;margin:10px 0 0}
-    .api-settings{display:flex;gap:8px;align-items:center;padding:10px 13px;border-bottom:1px solid var(--line);background:#101a2b}.api-settings label{font-size:11px;color:var(--muted);white-space:nowrap}.api-settings input{min-width:0;flex:1;background:#141e30;border:1px solid #2a3851;border-radius:8px;color:var(--text);padding:8px 10px;font-size:12px}.api-settings button{border:0;border-radius:8px;background:#5de0c0;color:#071510;font-weight:800;padding:8px 11px;font-size:11px}.typing{opacity:.7}.send:disabled{opacity:.55;cursor:wait}\n    footer{padding:16px 30px 22px;text-align:center;color:#65728a;font-size:10px}
+    .api-settings{display:flex;gap:8px;align-items:center;padding:10px 13px;border-bottom:1px solid var(--line);background:#101a2b}.api-settings label{font-size:11px;color:var(--muted);white-space:nowrap}.api-settings input{min-width:0;flex:1;background:#141e30;border:1px solid #2a3851;border-radius:8px;color:var(--text);padding:8px 10px;font-size:12px}.api-settings button{border:0;border-radius:8px;background:#5de0c0;color:#071510;font-weight:800;padding:8px 11px;font-size:11px}.live-frame{width:100%;height:650px;border:0;background:#fff}.open-link{display:block;color:var(--accent2);font-size:12px;text-align:center;padding:10px;text-decoration:none}\n    footer{padding:16px 30px 22px;text-align:center;color:#65728a;font-size:10px}
     @media(max-width:760px){.app{grid-template-columns:1fr}aside{display:none}.topbar{height:60px;padding:0 18px}.content{padding:38px 16px 20px}.cards{grid-template-columns:1fr;gap:8px;margin:24px 0 20px}.card{min-height:0;padding:13px}.card .ico{float:left;margin-right:10px}.card b{display:inline-block;margin:0 6px 2px 0}.card small{display:block}.hero p{font-size:14px}.message{max-width:95%}}
   </style>
 </head>
@@ -43,55 +43,36 @@
         <div class="card"><span class="ico">⟡</span><b>Лаборатория</b><small>Тестирование, сравнение и развитие</small></div>
       </div>
       <section class="chat">
-        <div class="chat-head"><span>◈ &nbsp; Диалог с EIGEN</span><small id="modelLabel">Ожидание подключения API</small></div><div class="api-settings"><label for="apiUrl">Адрес API</label><input id="apiUrl" type="url" placeholder="https://имя-пространства.hf.space"><button id="saveApi" type="button">Сохранить</button></div>
-        <div class="messages" id="messages"><div class="message system"><span class="tag">EIGEN · SYSTEM</span>Интерфейс готов. Укажи адрес работающего API EIGEN выше. После подключения сообщения будут отправляться настоящей модели Qwen.</div></div>
+        <div class="chat-head"><span>◈ &nbsp; Диалог с EIGEN</span><small id="modelLabel">Ожидание подключения API</small></div><div class="api-settings"><label for="apiUrl">Ссылка Kaggle</label><input id="apiUrl" type="url" placeholder="https://....gradio.live"><button id="saveApi" type="button">Подключить</button></div><iframe id="liveFrame" class="live-frame" title="Живой чат EIGEN" hidden></iframe><a id="openLink" class="open-link" target="_blank" rel="noopener" hidden>Открыть чат отдельно ↗</a>
+        <div class="messages" id="messages"><div class="message system"><span class="tag">EIGEN · SYSTEM</span>Запусти последнюю ячейку Kaggle-ноутбука, скопируй ссылку gradio.live и вставь её выше. Тогда здесь откроется настоящий чат с Qwen.</div></div>
         <form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="Напиши сообщение..." aria-label="Сообщение"></textarea><button class="send" type="submit">Отправить ↑</button></form>
       </section>
-      <p class="hint">EIGEN · Сообщения отправляются на настроенный сервер модели. Адрес API сохраняется только в этом браузере.</p>
+      <p class="hint">EIGEN · Для работы требуется активная Kaggle-сессия. Ссылка сохраняется только в этом браузере и перестаёт работать после остановки сессии.</p>
     </section>
     <footer>BUILT FOR CURIOSITY · EIGEN PROJECT</footer>
   </main>
 </div>
 <script>
   const form=document.getElementById('chatForm'), input=document.getElementById('prompt'), messages=document.getElementById('messages');
-  const apiInput=document.getElementById('apiUrl'), statusEl=document.getElementById('status'), modelLabel=document.getElementById('modelLabel'), sendBtn=form.querySelector('button');
-  let apiBase=localStorage.getItem('eigen_api_url')||'';
-  apiInput.value=apiBase;
+  const urlInput=document.getElementById('apiUrl'), statusEl=document.getElementById('status'), modelLabel=document.getElementById('modelLabel');
+  const frame=document.getElementById('liveFrame'), openLink=document.getElementById('openLink');
+  let liveUrl=localStorage.getItem('eigen_gradio_url')||'';
+  urlInput.value=liveUrl;
   function setStatus(text,ok=false){statusEl.innerHTML='<span class="dot" style="background:'+(ok?'#5de0c0':'#e5b65d')+'"></span> '+text;}
-  function addMessage(text,kind){const el=document.createElement('div');el.className='message '+kind;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
-  async function checkApi(){
-    if(!apiBase){setStatus('API не настроен');modelLabel.textContent='Ожидание подключения API';return;}
-    setStatus('Проверка соединения…');
-    try{
-      const r=await fetch(apiBase+'/health');
-      if(!r.ok)throw new Error('HTTP '+r.status);
-      const data=await r.json();
-      if(data.status!=='ok')throw new Error('Модель ещё загружается');
-      setStatus('Модель подключена',true);modelLabel.textContent=data.model||'Модель EIGEN';
-    }catch(err){setStatus('Нет соединения с API');modelLabel.textContent=err.message;}
+  function connect(){
+    const value=urlInput.value.trim().replace(/\/$/,'');
+    if(!/^https:\/\/[a-zA-Z0-9.-]+\.gradio\.live$/.test(value)){setStatus('Вставь ссылку https://….gradio.live');return;}
+    liveUrl=value;localStorage.setItem('eigen_gradio_url',liveUrl);
+    frame.src=liveUrl+'?__theme=dark';frame.hidden=false;messages.hidden=true;form.hidden=true;
+    openLink.href=liveUrl;openLink.hidden=false;
+    modelLabel.textContent='Временная Kaggle-сессия';setStatus('Чат EIGEN подключён',true);
   }
-  document.getElementById('saveApi').addEventListener('click',()=>{
-    const value=apiInput.value.trim().replace(/\/$/,'');
-    if(value&&!/^https?:\/\//i.test(value)){setStatus('Нужен полный адрес https://…');return;}
-    apiBase=value;localStorage.setItem('eigen_api_url',apiBase);checkApi();
+  document.getElementById('saveApi').addEventListener('click',connect);
+  if(liveUrl){urlInput.value=liveUrl;connect();}
+  document.getElementById('newChat').addEventListener('click',()=>{
+    if(liveUrl){frame.src=liveUrl+'?__theme=dark';return;}
+    messages.innerHTML='';const el=document.createElement('div');el.className='message system';el.textContent='Сначала запусти Kaggle-ноутбук и подключи ссылку gradio.live.';messages.appendChild(el);input.value='';
   });
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();const value=input.value.trim();if(!value)return;
-    if(!apiBase){addMessage('Сначала укажи адрес API и нажми «Сохранить».','system');return;}
-    addMessage(value,'user');input.value='';sendBtn.disabled=true;sendBtn.textContent='Думаю…';
-    const pending=addMessage('EIGEN генерирует ответ…','system typing');
-    try{
-      const r=await fetch(apiBase+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:value,max_new_tokens:192,temperature:0.7,top_p:0.8})});
-      const data=await r.json().catch(()=>({}));
-      if(!r.ok)throw new Error(data.detail||('HTTP '+r.status));
-      pending.textContent=data.answer||'(Модель вернула пустой ответ)';
-      setStatus('Модель подключена',true);
-    }catch(err){pending.textContent='Не удалось получить ответ: '+err.message;setStatus('Ошибка соединения');}
-    finally{sendBtn.disabled=false;sendBtn.textContent='Отправить ↑';messages.scrollTop=messages.scrollHeight;}
-  });
-  document.getElementById('newChat').addEventListener('click',()=>{messages.innerHTML='';addMessage('Новый диалог создан.','system');input.value='';});
-  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
-  checkApi();
 </script>
 </body>
 </html>
